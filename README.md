@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <h1>🔒 SecureNote — Zero-Knowledge AES-256 Encrypted Notes</h1>
+  <p><strong>Client-side end-to-end encrypted notes vault powered by Web Crypto API.</strong></p>
 
-## Getting Started
+  ![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+  ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)
+  ![Crypto](https://img.shields.io/badge/AES--GCM-256--bit-3fb950?style=flat-square)
+  ![PBKDF2](https://img.shields.io/badge/PBKDF2-100k_rounds-blue?style=flat-square)
+  ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+  ![DevForge](https://img.shields.io/badge/DevForge-Project_04-58A6FF?style=flat-square)
 
-First, run the development server:
+  [Demo Live](#) · [Report Bug](issues)
+</div>
+
+---
+
+## ✨ Security & Features
+
+- **Zero-Knowledge Architecture**: Encryption and decryption occur **100% inside your browser**. Your Master Password and unencrypted notes never leave your device.
+- **AES-GCM 256-bit Encryption**: Each note is encrypted using a unique, cryptographically random 12-byte IV (Initialization Vector) and key derived via PBKDF2-HMAC-SHA256 (100,000 iterations).
+- **Master Vault Lock / Unlock**: Lock your vault anytime to wipe key material from memory.
+- **Categorization & Pinning**: Organize notes into Work, Personal, Finance, Secret, Code, and Other.
+- **Raw Ciphertext Inspector**: Inspect the underlying AES-256-GCM ciphertext, IV, and salt for any note.
+- **Encrypted Backups**: Export and Import encrypted JSON backups.
+
+---
+
+## 🚀 Quick Start
 
 ```bash
+# Clone
+git clone https://github.com/DavForge/secure-note.git
+cd secure-note
+
+# Install
+npm install
+
+# Run locally
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tech Stack
 
-## Learn More
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Security**: Native Web Crypto API (`crypto.subtle`)
+- **Styling**: Custom DevForge Dark Green Design System
+- **Storage**: `localStorage` (encrypted ciphertext payloads)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📄 License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT © DevForge · Part of the DevForge open source collection — 20 tools, all domains.
